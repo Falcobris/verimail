@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeriMail — настройки</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <img src="icons/icon48.png" alt="" width="44" height="44" />
+        <div>
+          <h1>VeriMail</h1>
+          <p class="lead">
+            Настройки подключения к локальному серверу, который читает письма Яндекс Почты
+            и передаёт коды подтверждения расширению.
+          </p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Подключение к серверу</h2>
+        <label class="field">
+          <span>Адрес локального сервера</span>
+          <input
+            id="server-url"
+            type="url"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="http://127.0.0.1:8765"
+          />
+          <small>По умолчанию: http://127.0.0.1:8765. Расширение имеет доступ только к localhost.</small>
+        </label>
+        <label class="field">
+          <span>API-токен <em>(необязательно)</em></span>
+          <input
+            id="api-token"
+            type="password"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Если задан verimail.api-token в local_config/application.yml"
+          />
+          <small>Должен совпадать с verimail.api-token в файле local_config/application.yml. Если там пусто — оставьте поле пустым.</small>
+        </label>
+
+        <div class="row">
+          <button id="save" class="btn primary" type="button">Сохранить</button>
+          <button id="check" class="btn" type="button">Проверить подключение</button>
+          <button id="reset" class="btn ghost" type="button">Сбросить</button>
+        </div>
+
+        <div id="result" class="result" hidden></div>
+      </section>
+
+      <section class="card">
+        <h2>Автоподстановка</h2>
+        <label class="switch-row">
+          <input id="auto-fill" type="checkbox" checked />
+          <span>
+            <strong>Автоматически вставлять коды</strong>
+            <small>
+              Когда на сайте появится поле для кода, а в почту придёт свежее письмо, расширение
+              само заполнит поле.
+            </small>
+          </span>
+        </label>
+        <label class="field narrow">
+          <span>Сколько минут следить за новым кодом на странице</span>
+          <input id="watch-minutes" type="number" min="1" max="60" step="1" />
+          <small>
+            После этого срока наблюдение останавливается, пока вы снова не нажмёте на поле для кода.
+          </small>
+        </label>
+      </section>
+
+      <section class="card help">
+        <h2>Как подключить Яндекс Почту</h2>
+        <ol>
+          <li>
+            В Яндекс ID откройте
+            <a href="https://id.yandex.ru/security/app-passwords" target="_blank" rel="noopener noreferrer">
+              Пароли приложений
+            </a>
+            и создайте пароль для «Почты».
+          </li>
+          <li>
+            В Яндекс Почте включите IMAP: Настройки → Почтовые программы → «Разрешить доступ
+            к почтовому ящику с помощью почтовых клиентов».
+          </li>
+          <li>
+            Создайте <code>local_config/application.yml</code> из
+            <code>local_config.example/application.yml</code> и укажите там
+            <code>verimail.account</code> и <code>verimail.password</code> (пароль приложения
+            Яндекс Почты).
+          </li>
+          <li>
+            Запустите сервер (<code>server/scripts/install-autostart.sh</code> для автозапуска
+            или <code>cd server &amp;&amp; ./gradlew bootRun</code>) и нажмите «Проверить подключение».
+          </li>
+        </ol>
+        <p class="muted">
+          Адрес почты и пароль хранятся в локальном файле
+          <code>local_config/application.yml</code> (папка не попадает в git) и не передаются
+          в расширение. Коды передаются по <code>127.0.0.1</code> и никуда не отправляются.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

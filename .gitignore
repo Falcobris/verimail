@@ -1,0 +1,19 @@
+node_modules/
+.npm-cache/
+.env
+.DS_Store
+*.log
+
+# Java / Gradle
+.gradle/
+server/.gradle/
+server/build/
+.tools/
+
+# Локальные настройки с адресом почты (пример — local_config.example/)
+/local_config/
+
+# Временные файлы тестов расширения
+test-results/
+playwright-report/
+.browsers/

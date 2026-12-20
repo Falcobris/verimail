@@ -1,0 +1,45 @@
+server:
+  address: 127.0.0.1
+  port: 8765
+
+spring:
+  application:
+    name: verimail-server
+  config:
+    # Личные настройки (адрес почты, пароль приложения и т.п.) лежат в local_config/application.yml.
+    # Импортируем оба пути, чтобы конфиг находился при запуске и из корня проекта, и из server/.
+    import:
+      - optional:file:./local_config/application.yml
+      - optional:file:../local_config/application.yml
+  main:
+    banner-mode: "off"
+
+logging:
+  level:
+    root: INFO
+    com.verimail: INFO
+
+# Значения по умолчанию. Адрес почты и пароль приложения задаются в local_config/application.yml
+# (папка не попадает в git; пример — local_config.example/application.yml).
+verimail:
+  # Необязательный токен: если задан, расширение должно передавать его в заголовке X-Api-Token
+  api-token: ""
+
+  # Пароль приложения Яндекс Почты задаётся в local_config/application.yml (verimail.password).
+  # Можно также задать переменной окружения VERIMAIL_IMAP_PASSWORD.
+  password: ${VERIMAIL_IMAP_PASSWORD:}
+
+  monitor:
+    enabled: true
+
+  imap:
+    host: imap.yandex.ru
+    port: 993
+    ssl: true
+    # Пусто = автоматически INBOX и папка спама (Spam / Спам / Junk)
+    folders: []
+    # Сколько минут назад просматривать письма при первом подключении
+    initial-lookback-minutes: 15
+    # Как часто переподключаться и заново запускать IDLE (сервер может закрыть IDLE раньше)
+    idle-refresh-minutes: 20
+    connect-timeout-ms: 15000

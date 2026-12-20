@@ -1,0 +1,17 @@
+# Создайте папку local_config, скопируйте туда этот файл как application.yml
+# (папка local_config/ добавлена в .gitignore) и укажите свои значения.
+# Файл с реальным паролем нельзя коммитить или пересылать.
+
+verimail:
+  # Адрес почты, коды из которой читает сервер
+  account: your-email@yandex.ru
+
+  # Пароль приложения Яндекс Почты (не обычный пароль от аккаунта)
+  password: your-app-password
+
+  # При необходимости здесь можно переопределить любые параметры из
+  # server/src/main/resources/application.yml, например:
+  # api-token: "секретный-токен"
+  # imap:
+  #   folders: [INBOX, Spam]
+  #   idle-refresh-minutes: 20

@@ -1,0 +1,23 @@
+{
+  "name": "verimail",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Автоподстановка кодов подтверждения из Яндекс Почты: Java-сервер (IMAP IDLE) + браузерное расширение",
+  "scripts": {
+    "start": "cd server && ./gradlew bootRun",
+    "build": "cd server && ./gradlew bootJar",
+    "test": "npm run test:server && npm run test:extension",
+    "test:server": "cd server && ./gradlew test",
+    "test:extension": "node --test extension/test/*.test.js",
+    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=./.browsers node extension/test/e2e.mjs",
+    "e2e:install": "PLAYWRIGHT_BROWSERS_PATH=./.browsers node node_modules/playwright-core/cli.js install chromium",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
